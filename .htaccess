@@ -1,0 +1,14 @@
+#AuthType Basic
+#AuthName "restricted area"
+#AuthUserFile /srv/www/ffb.tryradical.com/public_html/.htpasswd
+
+#require valid-user
+
+
+
+
+Options -MultiViews
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^([^\.]+)$ $1.php [NC,L]
